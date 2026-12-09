@@ -151,7 +151,7 @@ export function createObservableFrom<T>(thisConstructor: ObservableConstructor<T
             observer.complete();
         });
     } else if (observable instanceof Object) {
-        const observableFactory = (observable as Observable<T>)[Symbol.observable];
+        const observableFactory = (observable as unknown as Observable<T>)[Symbol.observable];
         if (observableFactory instanceof Function) {
             const observable = observableFactory();
             if (observable instanceof Object) {
